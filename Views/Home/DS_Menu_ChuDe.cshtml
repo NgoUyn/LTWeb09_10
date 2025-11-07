@@ -1,0 +1,24 @@
+﻿@model IEnumerable<LTWeb09_Bai1.Models.ChuDe>
+
+<ul class="nav">
+    @foreach(var cd in @Model)
+            {
+                <li class=" nav-item">
+                    @Html.ActionLink(cd.TenChuDe, "HienThiTheoChuDe", "Home", new { maCD = cd.MaChuDe }, new { @class = "nav-link" })
+                </li>
+            }
+</ul>
+
+<div class="container">
+    <div class="row">
+        <div class="col-md-3">
+            <h1 class="bg-success">
+                CHU DE
+            </h1>
+
+            @Html.Action("DS_Menu_ChuDe", Model)
+            <h1 class="bg-success"> Nha Xuat ban</h1>
+            @Html.Action("DS_Menu_NXB", "Home")
+        </div>
+    </div>
+</div>
